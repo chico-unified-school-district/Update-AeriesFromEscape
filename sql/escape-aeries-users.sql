@@ -17,10 +17,8 @@ SELECT
    ,DateTimeEdited AS dts
   FROM vwHREmploymentList
   WHERE
-    -- EmpId IN ()
-    DateTimeEdited > DATEADD(day,-14,getdate())
     -- Regular employee accounts
-    AND ((
+    ((
       EmailWork LIKE '%@chico%'
       AND SiteId IN ( 010,020,030,050,060,070,080,090,111,110,120,130,160,180,190,200,210,230,240,250,260,270,280,640,740 )
       AND JobCategoryId NOT IN ('BUILDING','DRIVER','INSTRUCT','NUTRI')
@@ -33,4 +31,6 @@ SELECT
       PersonTypeId = 6
       AND EmploymentStatusCode IN ('A')
       ))
+    -- AND DateTimeEdited > DATEADD(day,-14,getdate())
+    -- AND EmpId IN (99999999999)
   ORDER BY EmpId;
